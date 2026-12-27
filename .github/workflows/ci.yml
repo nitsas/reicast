@@ -1,0 +1,46 @@
+name: Build, Test & Security Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  audit-and-test:
+    name: macOS Build, Tests & Symbol Audit
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify source contains zero clipboard, keystroke-hook, or network APIs
+        run: |
+          if grep -rnE "NSPasteboard|CGEventTap|AXIsProcessTrusted|addGlobalMonitorForEvents|IOHIDManager|URLSession" Sources/; then
+            echo "Prohibited API found in Sources/" >&2
+            exit 1
+          fi
+
+      - name: Run unit tests
+        run: swift test
+
+      - name: Build Reicast.app and audit Mach-O symbols
+        run: make audit
+
+  deploy-pages:
+    name: Sync GitHub Pages (gh-pages)
+    needs: audit-and-test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Publish docs/ to gh-pages branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          SPLIT_SHA="$(git subtree split --prefix docs main)"
+          git push --force origin "${SPLIT_SHA}:refs/heads/gh-pages"
