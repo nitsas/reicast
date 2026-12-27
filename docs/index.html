@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reicast — Fast, Security-Compliant macOS Launcher</title>
+  <meta name="description" content="A fast native macOS app launcher, app switcher, calculator, and system command runner inspired by Raycast — built with zero clipboard access, zero keystroke monitoring, and zero network calls." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a class="brand" href="#">
+        <img src="favicon.svg" alt="Reicast icon" />
+        <span>Reicast</span>
+      </a>
+      <div class="nav-links">
+        <a class="hide-mobile" href="#features">Features</a>
+        <a href="#security">Security Audit</a>
+        <a href="#install">Install</a>
+        <a class="btn btn-secondary" href="https://github.com/nitsas/reicast">GitHub →</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="pill-row">
+        <span class="security-pill">✓ Zero Clipboard APIs</span>
+        <span class="security-pill">✓ Zero Keystroke Monitoring</span>
+        <span class="security-pill">✓ Zero Accessibility Permissions</span>
+        <span class="security-pill">✓ 100% Offline Swift</span>
+      </div>
+
+      <h1>Raycast speed for your work Mac.<br /><span>Zero clipboard or keystroke hooks.</span></h1>
+
+      <p class="lead">
+        Launch and switch apps in milliseconds, learn 1-character preferences, bind custom aliases, run calculations, jump to System Settings, and lock or sleep your Mac — without triggering corporate security blocks.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#install">Install in 30 Seconds</a>
+        <a class="btn btn-secondary" href="#security">For Cyber Security Teams</a>
+        <a class="btn btn-secondary" href="https://github.com/nitsas/reicast">View Source on GitHub</a>
+      </div>
+
+      <!-- Interactive Live Preview -->
+      <div class="demo-wrapper">
+        <div class="demo-presets">
+          <span>Try typing or click:</span>
+          <button class="preset-btn active" data-query="c">c</button>
+          <button class="preset-btn" data-query="15% of 240">15% of 240</button>
+          <button class="preset-btn" data-query="disp">disp</button>
+          <button class="preset-btn" data-query="vsc">vsc</button>
+          <button class="preset-btn" data-query="lock">lock</button>
+        </div>
+
+        <div class="launcher-window" aria-label="Interactive Reicast preview">
+          <div class="launcher-search">
+            <span class="search-icon">⌕</span>
+            <input
+              id="demoInput"
+              class="launcher-input"
+              type="text"
+              value="c"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="Search apps, settings, commands, or calculate…"
+            />
+            <span class="kbd-hint">⌘Space</span>
+          </div>
+
+          <div id="demoCalcContainer"></div>
+          <div id="demoList" class="launcher-list"></div>
+
+          <div class="launcher-footer">
+            <span><strong>Reicast</strong></span>
+            <span id="demoFooterHints">↵ Switch to App &nbsp;&nbsp; ⌘L Alias &nbsp;&nbsp; ⌘Q Quit App &nbsp;&nbsp; ⌘, Settings</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="features">
+      <div class="section-header">
+        <div class="section-eyebrow">Why Colleagues Love It</div>
+        <h2>Everything you actually use in Raycast. Nothing you don't.</h2>
+        <p>Spotlight feels sluggish, doesn't learn your habits, and doesn't support aliases. Reicast brings back instant muscle-memory navigation.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Sub-Millisecond App Switcher</h3>
+          <p>Pre-indexes installed apps in memory, marks currently running apps with a live green dot, switches windows immediately, and lets you quit open apps inline with <code>⌘Q</code>.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🧠</div>
+          <h3>Learns From 1 Character</h3>
+          <p>Time-decayed per-query frecency remembers which app you prefer even when you type a single letter. Pick Slack once for <code>s</code> and Reicast ranks it <code>#1</code> next time.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🏷️</div>
+          <h3>Custom Aliases (<code>⌘L</code>)</h3>
+          <p>Don't want to wait for learning? Highlight any app, setting, or command and press <code>⌘L</code> to bind an alias like <code>c</code> → <strong>Google Chrome</strong> or <code>d</code> → <strong>Displays</strong>.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🧮</div>
+          <h3>Live Calculator &amp; Units</h3>
+          <p>Evaluates math (<code>(450 + 180) / 3</code>), percentages (<code>15% of 240</code>, <code>200 + 15%</code>), functions (<code>sqrt</code>, <code>log</code>), hex (<code>0xFF</code>), and units (<code>100 km in mi</code>, <code>72 f in c</code>) as you type.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚙️</div>
+          <h3>Direct System Settings</h3>
+          <p>Jump straight into macOS System Settings panes like <strong>Displays</strong>, <strong>Bluetooth</strong>, <strong>Sound</strong>, <strong>Wi-Fi</strong>, <strong>Keyboard</strong>, or <strong>Battery</strong> — with synonym matching like <code>resolution</code> → Displays.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3>Instant Lock Screen &amp; Sleep</h3>
+          <p>Type <code>lock</code> or <code>sleep</code> (or assign aliases like <code>l</code> and <code>zz</code>) to lock your screen or put your MacBook to sleep natively — zero Accessibility prompts required.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="security-panel">
+        <div class="section-header" style="margin-bottom: 12px;">
+          <div class="section-eyebrow" style="color: #8ce9b8;">Built for Corporate Security Compliance</div>
+          <h2>Auditable by design. Verifiable in 5 seconds.</h2>
+          <p>Reicast is ~2,000 lines of dependency-free Swift compiled locally on your Mac. Every build runs a Mach-O symbol table audit ensuring zero sensitive APIs exist in the binary.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability / Risk Area</th>
+                <th>Reicast Status</th>
+                <th>Implementation &amp; Audit Proof</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Clipboard Reading / History</strong></td>
+                <td><span class="badge-zero">0 APIs</span></td>
+                <td>Zero <code>NSPasteboard</code> symbols anywhere in source or binary. Calculator answers insert into Reicast's own input bar without touching the clipboard.</td>
+              </tr>
+              <tr>
+                <td><strong>Global Keystroke Monitoring</strong></td>
+                <td><span class="badge-zero">0 APIs</span></td>
+                <td>Zero <code>CGEventTap</code>, <code>IOHIDManager</code>, or <code>NSEvent.addGlobalMonitorForEvents</code>. Reicast cannot inspect keystrokes in other apps.</td>
+              </tr>
+              <tr>
+                <td><strong>Accessibility / Input Monitoring</strong></td>
+                <td><span class="badge-zero">Not Used</span></td>
+                <td>Global shortcut (<code>⌘Space</code>) uses Apple's Carbon <code>RegisterEventHotKey</code> API, which delivers an event <em>only</em> when that exact shortcut is pressed.</td>
+              </tr>
+              <tr>
+                <td><strong>Network / Cloud / Telemetry</strong></td>
+                <td><span class="badge-zero">100% Offline</span></td>
+                <td>Zero <code>URLSession</code>, <code>Network.framework</code>, sockets, analytics, cloud accounts, or auto-updater daemons.</td>
+              </tr>
+              <tr>
+                <td><strong>On-Disk Storage</strong></td>
+                <td><span class="badge-zero">Local JSON</span></td>
+                <td>Only aliases, launch counts, and hotkey preferences in <code>~/Library/Application Support/Reicast/</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre><code># Verify source and compiled binary symbols locally (also enforced in GitHub Actions CI):
+$ make audit
+Checking dist/Reicast.app/Contents/MacOS/Reicast for clipboard, event-tap, accessibility, or network symbols...
+✅ Audit passed: zero clipboard, keystroke-monitoring, accessibility, or network symbols present.</code></pre>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="section-header">
+        <div class="section-eyebrow">Get Started</div>
+        <h2>Build from source &amp; replace Spotlight in 30 seconds</h2>
+        <p>Works on macOS 13 Ventura or newer (Apple Silicon M1/M2/M3/M4 &amp; Intel) with Xcode Command Line Tools installed.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>1. Build &amp; Install</h3>
+          <p>Compiles a native release <code>Reicast.app</code>, runs the binary security audit, and copies it to <code>/Applications</code>:</p>
+          <pre><code>git clone https://github.com/nitsas/reicast.git
+cd reicast
+make install
+open /Applications/Reicast.app</code></pre>
+        </div>
+
+        <div class="card">
+          <h3>2. Bind <code>⌘Space</code></h3>
+          <p>To use <code>⌘Space</code> instead of Spotlight:</p>
+          <pre><code>1. Open System Settings → Keyboard
+2. Click "Keyboard Shortcuts…" → Spotlight
+3. Uncheck "Show Spotlight search" (⌘Space)</code></pre>
+          <p style="margin-top: 10px;">Reicast automatically grabs <code>⌘Space</code> as soon as Spotlight releases it (or pick <code>⌥Space</code> / any custom shortcut in <code>⌘,</code> Settings). Enable <strong>Launch Reicast at Login</strong> in Settings so it's always ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span><strong>Reicast</strong> — Fast, clipboard-free macOS launcher built in native Swift.</span>
+      <span><a href="https://github.com/nitsas/reicast">github.com/nitsas/reicast</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const catalog = [
+        { title: "Google Chrome", badge: "Application", icon: "🌐", alias: "c", running: true, acronym: "gc", keywords: ["browser"] },
+        { title: "Visual Studio Code", badge: "Application", icon: "💻", alias: "code", running: true, acronym: "vsc", keywords: ["editor"] },
+        { title: "Slack", badge: "Application", icon: "💬", alias: "s", running: true, acronym: "s", keywords: ["chat"] },
+        { title: "iTerm", badge: "Application", icon: "⬛", alias: "t", running: true, acronym: "it", keywords: ["terminal"] },
+        { title: "Calendar", badge: "Application", icon: "📅", alias: "", running: false, acronym: "c", keywords: [] },
+        { title: "Displays", badge: "System Settings", icon: "🖥️", alias: "d", running: false, acronym: "d", keywords: ["monitor", "resolution", "night shift"] },
+        { title: "Bluetooth", badge: "System Settings", icon: "📡", alias: "", running: false, acronym: "b", keywords: ["airpods", "headphones"] },
+        { title: "Keyboard", badge: "System Settings", icon: "⌨️", alias: "", running: false, acronym: "k", keywords: ["shortcuts", "spotlight"] },
+        { title: "Lock Screen", badge: "System", icon: "🔒", alias: "l", running: false, acronym: "ls", keywords: ["away", "security"] },
+        { title: "Sleep", badge: "System", icon: "🌙", alias: "", running: false, acronym: "s", keywords: ["suspend", "power"] }
+      ];
+
+      const input = document.getElementById("demoInput");
+      const listEl = document.getElementById("demoList");
+      const calcEl = document.getElementById("demoCalcContainer");
+      const footerEl = document.getElementById("demoFooterHints");
+      const presetBtns = document.querySelectorAll(".preset-btn");
+
+      function tryCalc(raw) {
+        const q = raw.trim();
+        if (!q) return null;
+        const pctOf = q.match(/^(\d+(?:\.\d+)?)\s*%\s+of\s+(\d+(?:\.\d+)?)$/i);
+        if (pctOf) {
+          const v = (parseFloat(pctOf[1]) / 100) * parseFloat(pctOf[2]);
+          return { expr: q, ans: Number(v.toPrecision(12)).toLocaleString(), sub: "Calculator  •  ↵ Use Answer" };
+        }
+        const tempF = q.match(/^(-?\d+(?:\.\d+)?)\s*f\s+(?:in|to)\s+c$/i);
+        if (tempF) {
+          const c = ((parseFloat(tempF[1]) - 32) * 5) / 9;
+          return { expr: tempF[1] + " °F", ans: Number(c.toFixed(2)) + " °C", sub: "Unit Conversion  •  ↵ Use Answer" };
+        }
+        const kmMi = q.match(/^(\d+(?:\.\d+)?)\s*km\s+(?:in|to)\s+mi$/i);
+        if (kmMi) {
+          const mi = parseFloat(kmMi[1]) * 0.62137119;
+          return { expr: kmMi[1] + " km", ans: Number(mi.toFixed(4)) + " mi", sub: "Unit Conversion  •  ↵ Use Answer" };
+        }
+        if (/^[0-9+\-*/().^\s]+$/.test(q) && /[+\-*/^]/.test(q) && /\d/.test(q)) {
+          try {
+            const jsExpr = q.replace(/\^/g, "**");
+            const val = Function('"use strict"; return (' + jsExpr + ')')();
+            if (typeof val === "number" && isFinite(val)) {
+              return { expr: q, ans: Number(val.toPrecision(12)).toLocaleString(), sub: "Calculator  •  ↵ Use Answer" };
+            }
+          } catch (_) {}
+        }
+        return null;
+      }
+
+      function scoreItem(q, item) {
+        if (!q) return item.running ? 100 : (item.alias ? 60 : 20);
+        if (item.alias && item.alias === q) return 10000;
+        const title = item.title.toLowerCase();
+        const words = title.split(/\s+/);
+        if (title === q) return 500;
+        if (title.startsWith(q)) return 360;
+        if (item.acronym === q) return 340;
+        if (words.some(w => w.startsWith(q))) return 300 + (item.running ? 15 : 0);
+        if (q.length >= 2 && title.includes(q)) return 200;
+        if (item.keywords.some(k => k.startsWith(q) || (q.length >= 3 && k.includes(q)))) return 180;
+        return 0;
+      }
+
+      function render() {
+        const raw = input.value;
+        const q = raw.trim().toLowerCase();
+
+        presetBtns.forEach(b => b.classList.toggle("active", b.dataset.query.toLowerCase() === q));
+
+        const calc = tryCalc(raw);
+        if (calc) {
+          calcEl.innerHTML =
+            '<div class="calc-card">' +
+              '<div><div class="calc-expr"></div><div class="calc-caption">Expression</div></div>' +
+              '<div class="calc-arrow">→</div>' +
+              '<div><div class="calc-answer"></div><div class="calc-caption"></div></div>' +
+            '</div>';
+          calcEl.querySelector(".calc-expr").textContent = calc.expr;
+          calcEl.querySelector(".calc-answer").textContent = calc.ans;
+          calcEl.querySelectorAll(".calc-caption")[1].textContent = calc.sub;
+        } else {
+          calcEl.innerHTML = "";
+        }
+
+        const matches = catalog
+          .map(item => ({ item, score: scoreItem(q, item) }))
+          .filter(x => x.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 5);
+
+        listEl.innerHTML = "";
+        matches.forEach((entry, idx) => {
+          const it = entry.item;
+          const row = document.createElement("div");
+          row.className = "launcher-row" + (idx === 0 && !calc ? " selected" : "");
+
+          const aliasHtml = it.alias
+            ? '<span class="alias-pill' + (it.alias === q ? ' matched' : '') + '">' + it.alias + '</span>'
+            : '';
+          const runningDot = it.running ? '<span class="running-dot"></span>' : '';
+          const runningText = it.running ? '<span class="running-text">Running</span>' : '';
+
+          row.innerHTML =
+            '<div class="row-left">' +
+              '<div class="row-icon">' + it.icon + runningDot + '</div>' +
+              '<span class="row-title"></span>' +
+              aliasHtml +
+              runningText +
+            '</div>' +
+            '<div class="row-right">' +
+              '<span>' + it.badge + '</span>' +
+              '<span class="row-cmd">⌘' + (idx + 1) + '</span>' +
+            '</div>';
+          row.querySelector(".row-title").textContent = it.title;
+          listEl.appendChild(row);
+        });
+
+        if (calc) {
+          footerEl.textContent = "↵ Use Result   ⇥ Insert   ⌘, Settings";
+        } else if (matches.length > 0) {
+          const top = matches[0].item;
+          footerEl.textContent = top.badge === "Application"
+            ? (top.running ? "↵ Switch to App   ⌘L Alias   ⌘Q Quit App   ⌘, Settings" : "↵ Open App   ⌘L Alias   ⌘↵ Show in Finder")
+            : "↵ Run   ⌘L Alias   ⌘, Settings";
+        } else {
+          footerEl.textContent = "⌘, Settings   ⎋ Close";
+        }
+      }
+
+      input.addEventListener("input", render);
+      presetBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          input.value = btn.dataset.query;
+          render();
+          input.focus();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
