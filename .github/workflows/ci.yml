@@ -11,7 +11,7 @@ jobs:
     name: macOS Build, Tests & Symbol Audit
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Verify source contains zero clipboard, keystroke-hook, or network APIs
         run: |
@@ -25,22 +25,3 @@ jobs:
 
       - name: Build Reicast.app and audit Mach-O symbols
         run: make audit
-
-  deploy-pages:
-    name: Sync GitHub Pages (gh-pages)
-    needs: audit-and-test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Publish docs/ to gh-pages branch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          SPLIT_SHA="$(git subtree split --prefix docs main)"
-          git push --force origin "${SPLIT_SHA}:refs/heads/gh-pages"

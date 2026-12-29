@@ -1,0 +1,58 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  check-mode:
+    name: Check Pages Build Mode
+    runs-on: ubuntu-latest
+    outputs:
+      build_type: ${{ steps.inspect.outputs.build_type }}
+    steps:
+      - id: inspect
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BUILD_TYPE="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type' 2>/dev/null || echo "legacy")"
+          echo "build_type=${BUILD_TYPE}" >> "${GITHUB_OUTPUT}"
+          if [ "${BUILD_TYPE}" != "workflow" ]; then
+            echo "::notice::GitHub Pages is currently set to 'Deploy from a branch' (which triggers GitHub's built-in legacy workflow using actions/upload-artifact@v4). Switch Settings -> Pages -> Source to 'GitHub Actions' to deploy via this Node 24 workflow with zero deprecation warnings."
+          fi
+
+  deploy:
+    name: Deploy to GitHub Pages (Node 24)
+    needs: check-mode
+    if: needs.check-mode.outputs.build_type == 'workflow'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
