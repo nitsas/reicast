@@ -410,7 +410,7 @@ public struct SettingsRootView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     securityBullet(
                         title: "Zero Clipboard Functionality",
-                        detail: "Reicast contains zero NSPasteboard references. It never reads, writes, polls, or stores clipboard history."
+                        detail: "Reicast contains zero macOS pasteboard API references. It never reads, writes, polls, or stores clipboard history."
                     )
                     securityBullet(
                         title: "Zero Global Keystroke Monitoring",
@@ -425,6 +425,16 @@ public struct SettingsRootView: View {
                 .padding(12)
             }
             Spacer()
+            HStack {
+                Text("Reicast v\(ReicastVersion.current)")
+                    .font(.caption.weight(.semibold))
+                    .foregroundColor(.secondary)
+                Spacer()
+                Text("Native Swift • 100% Local & Offline")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+            .padding(.horizontal, 4)
         }
         .padding(8)
     }
@@ -450,7 +460,7 @@ public final class SettingsWindowController: NSWindowController, NSWindowDelegat
         self.viewModel = viewModel
         let hosting = NSHostingController(rootView: SettingsRootView(viewModel: viewModel))
         let win = NSWindow(contentViewController: hosting)
-        win.title = "Reicast Settings"
+        win.title = "Reicast Settings — v\(ReicastVersion.current)"
         win.styleMask = [.titled, .closable, .miniaturizable]
         win.setContentSize(NSSize(width: 684, height: 524))
         win.center()

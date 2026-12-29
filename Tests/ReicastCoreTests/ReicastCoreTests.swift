@@ -4,6 +4,16 @@ import XCTest
 
 final class ReicastCoreTests: XCTestCase {
 
+    func testVersionMatchesVersionFile() throws {
+        let repoRoot = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let versionFile = try String(contentsOf: repoRoot.appendingPathComponent("VERSION"), encoding: .utf8)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        XCTAssertEqual(ReicastVersion.current, versionFile)
+    }
+
     // MARK: - Calculator Tests
 
     func testCalculatorArithmeticAndPrecedence() {

@@ -235,6 +235,10 @@ public final class AppCoordinator: NSObject, NSApplicationDelegate {
             carbonModifiers: prefs.hotKeyModifiers
         )
 
+        let versionHeader = NSMenuItem(title: "Reicast v\(ReicastVersion.current)", action: nil, keyEquivalent: "")
+        versionHeader.isEnabled = false
+        menu.addItem(versionHeader)
+
         let openItem = NSMenuItem(title: "Toggle Reicast (\(shortcutLabel))", action: #selector(menuToggleLauncher), keyEquivalent: "")
         openItem.target = self
         menu.addItem(openItem)

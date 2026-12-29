@@ -1,8 +1,8 @@
 # Reicast
 
-**Reicast** is a fast, native macOS app launcher, app switcher, calculator, and system command runner inspired by Raycast — built **without clipboard access, keystroke monitoring, or network connectivity** for corporate/work Macs.
+**Reicast** (`v1.0.0`) is a fast, native macOS app launcher, app switcher, calculator, and system command runner inspired by Raycast — built **without clipboard access, keystroke monitoring, or network connectivity** for corporate/work Macs.
 
-🌐 **Website & Interactive Preview:** [https://nitsas.github.io/reicast/](https://nitsas.github.io/reicast/)
+🌐 **Website & Interactive Preview:** [https://nitsas.github.io/reicast/](https://nitsas.github.io/reicast/) • 📦 **Latest Release:** [v1.0.0](https://github.com/nitsas/reicast/releases/tag/v1.0.0)
 
 ---
 
@@ -44,7 +44,7 @@ make audit
 
 ## Quick Start
 
-Requires macOS 13+ with Swift / Xcode Command Line Tools (`xcode-select --install`).
+Download `Reicast-1.0.0-macOS.zip` from [**GitHub Releases (`v1.0.0`)**](https://github.com/nitsas/reicast/releases/tag/v1.0.0) and move `Reicast.app` to `/Applications` — or build directly from source on macOS 13+ with Xcode Command Line Tools (`xcode-select --install`):
 
 ```bash
 git clone https://github.com/nitsas/reicast.git
