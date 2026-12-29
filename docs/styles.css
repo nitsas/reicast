@@ -138,12 +138,15 @@ a {
 }
 
 .hero h1 {
-  font-size: clamp(1.9rem, 4.6vw, 3.2rem);
-  line-height: 1.1;
+  font-size: clamp(1.1rem, 5.4vw, 3.2rem);
+  line-height: 1.12;
   letter-spacing: -0.035em;
   margin: 0 auto 16px;
   max-width: 980px;
-  text-wrap: balance;
+}
+
+.hero h1 > span {
+  display: inline-block;
 }
 
 .hero h1 span {
