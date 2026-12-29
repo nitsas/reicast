@@ -259,6 +259,10 @@ public final class AppCoordinator: NSObject, NSApplicationDelegate {
         settingsMenuItem.target = self
         menu.addItem(settingsMenuItem)
 
+        let updateMenuItem = NSMenuItem(title: "Check for Updates…", action: #selector(menuCheckForUpdates), keyEquivalent: "u")
+        updateMenuItem.target = self
+        menu.addItem(updateMenuItem)
+
         let reloadItem = NSMenuItem(title: "Reload Applications", action: #selector(menuReloadApps), keyEquivalent: "r")
         reloadItem.target = self
         menu.addItem(reloadItem)
@@ -284,6 +288,7 @@ public final class AppCoordinator: NSObject, NSApplicationDelegate {
 
     @objc private func menuToggleLauncher() { toggleLauncher() }
     @objc private func menuOpenSettings() { openSettingsWindow() }
+    @objc private func menuCheckForUpdates() { SystemCommandProvider.openUpdateCheckPage() }
     @objc private func menuReloadApps() { appProvider.reload() }
 
     @objc private func menuLockScreen() {

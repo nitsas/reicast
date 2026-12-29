@@ -425,10 +425,14 @@ public struct SettingsRootView: View {
                 .padding(12)
             }
             Spacer()
-            HStack {
+            HStack(spacing: 12) {
                 Text("Reicast v\(ReicastVersion.current)")
                     .font(.caption.weight(.semibold))
                     .foregroundColor(.secondary)
+                Button("Check for Updates…") {
+                    SystemCommandProvider.openUpdateCheckPage()
+                }
+                .controlSize(.small)
                 Spacer()
                 Text("Native Swift • 100% Local & Offline")
                     .font(.caption)

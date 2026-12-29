@@ -24,6 +24,8 @@
       </div>
     </nav>
 
+    <div id="updateBanner" class="update-banner" hidden></div>
+
     <header class="hero">
       <div class="pill-row">
         <span class="security-pill">✓ Zero Clipboard APIs</span>
@@ -184,34 +186,41 @@ Checking dist/Reicast.app/Contents/MacOS/Reicast for clipboard, event-tap, acces
     <section id="install">
       <div class="section-header">
         <div class="section-eyebrow">Get Started</div>
-        <h2>Build from source &amp; replace Spotlight in 30 seconds</h2>
-        <p>Works on macOS 13 Ventura or newer (Apple Silicon M1/M2/M3/M4 &amp; Intel) with Xcode Command Line Tools installed.</p>
+        <h2>Install &amp; replace Spotlight in 30 seconds</h2>
+        <p>Works on macOS 13 Ventura or newer (Universal Apple Silicon M1/M2/M3/M4 &amp; Intel).</p>
       </div>
 
-      <div class="two-col">
+      <div class="grid-3">
         <div class="card">
-          <h3>1. Build &amp; Install</h3>
-          <p>Compiles a native release <code>Reicast.app</code>, runs the binary security audit, and copies it to <code>/Applications</code>:</p>
+          <h3>1A. Homebrew (Recommended)</h3>
+          <p>Install via Homebrew Cask — learn about new releases anytime via <code>brew outdated</code> and update in one step with <code>brew upgrade</code>:</p>
+          <pre><code>brew tap nitsas/reicast https://github.com/nitsas/reicast
+brew install --cask reicast
+open /Applications/Reicast.app</code></pre>
+        </div>
+
+        <div class="card">
+          <h3>1B. Direct DMG or Source</h3>
+          <p>Download the latest <a href="https://github.com/nitsas/reicast/releases/latest" style="color: #73dcff; text-decoration: underline;"><code>.dmg</code> installer</a> from GitHub Releases, or compile locally from source:</p>
           <pre><code>git clone https://github.com/nitsas/reicast.git
 cd reicast
 make install
 open /Applications/Reicast.app</code></pre>
-          <p style="margin-top: 10px;">Or download the latest <code>.dmg</code> installer from <a href="https://github.com/nitsas/reicast/releases" style="color: #73dcff; text-decoration: underline;">GitHub Releases</a>.</p>
         </div>
 
         <div class="card">
           <h3>2. Bind <code>⌘Space</code></h3>
           <p>To use <code>⌘Space</code> instead of Spotlight:</p>
-          <pre><code>1. Open System Settings → Keyboard
-2. Click "Keyboard Shortcuts…" → Spotlight
-3. Uncheck "Show Spotlight search" (⌘Space)</code></pre>
-          <p style="margin-top: 10px;">Reicast automatically grabs <code>⌘Space</code> as soon as Spotlight releases it (or pick <code>⌥Space</code> / any custom shortcut in <code>⌘,</code> Settings). Enable <strong>Launch Reicast at Login</strong> in Settings so it's always ready.</p>
+          <pre><code>1. System Settings → Keyboard
+2. "Keyboard Shortcuts…" → Spotlight
+3. Uncheck "Show Spotlight search"</code></pre>
+          <p style="margin-top: 10px;">Enable <strong>Launch Reicast at Login</strong> in <code>⌘,</code> Settings, and run <strong>Check for Updates</strong> anytime from Reicast.</p>
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      <span><strong>Reicast v1.0.0</strong> — Fast, clipboard-free macOS launcher built in native Swift.</span>
+      <span><strong>Reicast</strong> — Fast, clipboard-free macOS launcher built in native Swift.</span>
       <span><a href="https://github.com/nitsas/reicast">github.com/nitsas/reicast</a></span>
     </footer>
   </div>
@@ -228,7 +237,8 @@ open /Applications/Reicast.app</code></pre>
         { title: "Bluetooth", badge: "System Settings", icon: "📡", alias: "", running: false, acronym: "b", keywords: ["airpods", "headphones"] },
         { title: "Keyboard", badge: "System Settings", icon: "⌨️", alias: "", running: false, acronym: "k", keywords: ["shortcuts", "spotlight"] },
         { title: "Lock Screen", badge: "System", icon: "🔒", alias: "l", running: false, acronym: "ls", keywords: ["away", "security"] },
-        { title: "Sleep", badge: "System", icon: "🌙", alias: "", running: false, acronym: "s", keywords: ["suspend", "power"] }
+        { title: "Sleep", badge: "System", icon: "🌙", alias: "", running: false, acronym: "s", keywords: ["suspend", "power"] },
+        { title: "Check for Updates", badge: "Reicast", icon: "⬇️", alias: "", running: false, acronym: "cfu", keywords: ["update", "upgrade", "version"] }
       ];
 
       const input = document.getElementById("demoInput");
@@ -357,6 +367,112 @@ open /Applications/Reicast.app</code></pre>
       });
 
       render();
+
+      // Browser-delegated update check when opened via Reicast (?installed=X.Y.Z)
+      const params = new URLSearchParams(window.location.search);
+      const rawInstalled = (params.get("installed") || "").trim().replace(/^v/i, "");
+      if (/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(rawInstalled)) {
+        const banner = document.getElementById("updateBanner");
+        banner.hidden = false;
+
+        function parseSemver(v) {
+          return v.split("-")[0].split(".").map(n => parseInt(n, 10) || 0);
+        }
+
+        function compareSemver(a, b) {
+          const pa = parseSemver(a);
+          const pb = parseSemver(b);
+          for (let i = 0; i < 3; i++) {
+            if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+          }
+          return 0;
+        }
+
+        function renderBanner(cls, headingText, detailNode, actionsFactory) {
+          banner.className = "update-banner" + (cls ? " " + cls : "");
+          banner.textContent = "";
+
+          const body = document.createElement("div");
+          body.className = "update-banner-body";
+          const h3 = document.createElement("h3");
+          h3.textContent = headingText;
+          body.appendChild(h3);
+          if (detailNode) body.appendChild(detailNode);
+
+          const actions = document.createElement("div");
+          actions.className = "update-banner-actions";
+          if (actionsFactory) actionsFactory(actions);
+
+          const closeBtn = document.createElement("button");
+          closeBtn.className = "update-close";
+          closeBtn.setAttribute("aria-label", "Dismiss update banner");
+          closeBtn.textContent = "×";
+          closeBtn.addEventListener("click", () => { banner.hidden = true; });
+          actions.appendChild(closeBtn);
+
+          banner.appendChild(body);
+          banner.appendChild(actions);
+        }
+
+        const checkingP = document.createElement("p");
+        checkingP.textContent = "Installed version: v" + rawInstalled;
+        renderBanner("", "Checking latest Reicast release…", checkingP, null);
+
+        fetch("https://api.github.com/repos/nitsas/reicast/releases/latest", {
+          headers: { "Accept": "application/vnd.github+json" }
+        })
+          .then(r => {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then(rel => {
+            const latestVer = String(rel.tag_name || "").replace(/^v/i, "");
+            const releaseURL = rel.html_url || "https://github.com/nitsas/reicast/releases/latest";
+            const dmgAsset = (rel.assets || []).find(a => typeof a.name === "string" && a.name.endsWith(".dmg"));
+            const downloadURL = (dmgAsset && dmgAsset.browser_download_url) || releaseURL;
+
+            if (!latestVer) throw new Error("Missing tag");
+
+            if (compareSemver(latestVer, rawInstalled) <= 0) {
+              const p = document.createElement("p");
+              p.textContent = "Reicast v" + rawInstalled + " is the latest available release.";
+              renderBanner("up-to-date", "✓ You're up to date!", p, actions => {
+                const notesLink = document.createElement("a");
+                notesLink.className = "btn btn-secondary";
+                notesLink.href = releaseURL;
+                notesLink.textContent = "Release Notes";
+                actions.appendChild(notesLink);
+              });
+            } else {
+              const p = document.createElement("p");
+              p.textContent = "You have v" + rawInstalled + " installed. Upgrade via Homebrew (brew upgrade --cask reicast) or download the DMG installer.";
+              renderBanner("available", "🎉 Reicast v" + latestVer + " is available!", p, actions => {
+                const dlBtn = document.createElement("a");
+                dlBtn.className = "btn btn-primary";
+                dlBtn.href = downloadURL;
+                dlBtn.textContent = dmgAsset ? "Download " + dmgAsset.name : "Download v" + latestVer;
+                actions.appendChild(dlBtn);
+
+                const notesLink = document.createElement("a");
+                notesLink.className = "btn btn-secondary";
+                notesLink.href = releaseURL;
+                notesLink.textContent = "Release Notes";
+                actions.appendChild(notesLink);
+              });
+            }
+          })
+          .catch(() => {
+            const p = document.createElement("p");
+            p.textContent = "Installed version: v" + rawInstalled + ". View GitHub Releases to check the latest version.";
+            renderBanner("", "Check Latest Release on GitHub", p, actions => {
+              const link = document.createElement("a");
+              link.className = "btn btn-primary";
+              link.href = "https://github.com/nitsas/reicast/releases/latest";
+              link.textContent = "Open GitHub Releases →";
+              actions.appendChild(link);
+            });
+          });
+      }
     })();
   </script>
 </body>

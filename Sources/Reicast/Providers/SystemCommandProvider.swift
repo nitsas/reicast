@@ -10,6 +10,7 @@ public enum SystemCommandProvider {
     public static let sleepDisplaysID = "cmd:sleep-displays"
     public static let screenSaverID = "cmd:screen-saver"
     public static let openTrashID = "cmd:open-trash"
+    public static let checkForUpdatesID = "reicast:check-updates"
     public static let reicastSettingsID = "reicast:settings"
     public static let reloadAppsID = "reicast:reload-apps"
 
@@ -64,6 +65,14 @@ public enum SystemCommandProvider {
                 sfSymbolName: "slider.horizontal.3"
             ),
             CatalogItem(
+                id: checkForUpdatesID,
+                title: "Check for Updates",
+                subtitle: "Check in your browser if a newer Reicast release is available",
+                kind: .reicastCommand,
+                keywords: ["update", "upgrade", "version", "release", "new"],
+                sfSymbolName: "arrow.down.circle.fill"
+            ),
+            CatalogItem(
                 id: reloadAppsID,
                 title: "Reload Applications",
                 subtitle: "Rescan installed applications",
@@ -108,11 +117,23 @@ public enum SystemCommandProvider {
         case reicastSettingsID:
             openSettings()
 
+        case checkForUpdatesID:
+            openUpdateCheckPage()
+
         case reloadAppsID:
             reloadApps()
 
         default:
             break
+        }
+    }
+
+    /// Delegates update checking to the user's default web browser so Reicast itself stays 100% offline.
+    public static func openUpdateCheckPage() {
+        var components = URLComponents(string: "https://nitsas.github.io/reicast/")
+        components?.queryItems = [URLQueryItem(name: "installed", value: ReicastVersion.current)]
+        if let url = components?.url {
+            NSWorkspace.shared.open(url)
         }
     }
 
