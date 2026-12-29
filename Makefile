@@ -1,4 +1,4 @@
-.PHONY: build test app install run clean audit
+.PHONY: build test app dmg install run clean audit
 
 build:
 	swift build
@@ -8,6 +8,9 @@ test:
 
 app:
 	./scripts/build-app.sh
+
+dmg: app
+	./scripts/build-dmg.sh
 
 install: app
 	rm -rf "/Applications/Reicast.app"

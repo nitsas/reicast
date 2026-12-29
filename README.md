@@ -19,7 +19,7 @@
 
 ## Quick Start
 
-Download the latest version from [**GitHub Releases**](https://github.com/nitsas/reicast/releases/) and move `Reicast.app` to `/Applications`.
+Download the latest `.dmg` from [**GitHub Releases**](https://github.com/nitsas/reicast/releases/), open it, and drag `Reicast.app` into `Applications`.
 
 Or build directly from source on macOS 13+ with Xcode Command Line Tools (`xcode-select --install`):
 ```bash
