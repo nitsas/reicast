@@ -2,6 +2,13 @@
 
 All notable changes to **Reicast** are documented in this file.
 
+## [1.1.0] - 2026-12-29
+
+### Added
+- **Zero-Network Update Checker**: Added `Check for Updates` command in the launcher, menu bar (`⌘U`), and Settings window that opens `https://nitsas.github.io/reicast/?installed=<version>` in your default browser — comparing against the latest GitHub Release client-side while keeping `Reicast.app` 100% offline with zero network APIs.
+- **Homebrew Cask Support**: Added [`Casks/reicast.rb`](Casks/reicast.rb) (`brew tap nitsas/reicast https://github.com/nitsas/reicast && brew install --cask reicast`) with automatic SHA-256 sync on new releases so users can discover and install updates via `brew outdated` and `brew upgrade`.
+- **Universal macOS DMG Installer**: Releases now distribute a Universal (`arm64` + `x86_64`) `.dmg` disk image with an `/Applications` shortcut.
+
 ## [1.0.0] - 2026-12-29
 
 ### Added
