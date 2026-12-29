@@ -19,7 +19,11 @@
 
 ## Quick Start
 
-### Option 1: Homebrew *(recommended — easy updates)*
+### Option 1: Direct `.dmg` Download
+
+Download the latest `.dmg` from [**GitHub Releases**](https://github.com/nitsas/reicast/releases/), open it, and drag `Reicast.app` into `Applications`. Run **Check for Updates** inside Reicast anytime to see if a newer release is out.
+
+### Option 2: Homebrew *(easy updates)*
 
 ```bash
 brew tap nitsas/reicast https://github.com/nitsas/reicast
@@ -27,11 +31,7 @@ brew install --cask reicast
 open /Applications/Reicast.app
 ```
 
-Check for new versions anytime via `brew outdated` / `brew upgrade --cask reicast`, or run **Check for Updates** right inside Reicast.
-
-### Option 2: Direct `.dmg` Download
-
-Download the latest `.dmg` from [**GitHub Releases**](https://github.com/nitsas/reicast/releases/), open it, and drag `Reicast.app` into `Applications`.
+Check for new versions anytime via `brew outdated` / `brew upgrade --cask reicast`.
 
 ### Option 3: Build from Source
 
