@@ -115,5 +115,5 @@ The project is a zero-external-dependency Swift Package (`macOS 13+`) split into
 - [ ] Public docs, UI, or comments updated → verify zero mentions of third-party launcher brand names, and no hardcoded version strings in `README.md`.
 - [ ] Version bumped → update `VERSION`, `ReicastVersion.swift`, and `CHANGELOG.md` together (`testVersionMatchesVersionFile` enforces sync).
 - [ ] Packaging or release scripts modified → run `make dmg` and `hdiutil verify dist/Reicast-*-macOS.dmg`.
-- [ ] `docs/` website modified → update `docs/` on `main` (and sync `gh-pages` if repository Pages source is still branch-based).
+- [ ] `docs/` website modified → update `docs/` on `main`; `pages.yml` deploys it automatically (repository Pages source is "GitHub Actions"; there is no `gh-pages` branch).
 - [ ] Architecture, security invariants, or build steps changed → update `AGENTS.md` in the same change.
