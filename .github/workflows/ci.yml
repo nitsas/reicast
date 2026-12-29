@@ -9,7 +9,7 @@ on:
 jobs:
   audit-and-test:
     name: macOS Build, Tests & Symbol Audit
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7
 

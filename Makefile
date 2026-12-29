@@ -22,7 +22,7 @@ run: app
 
 audit: app
 	@echo "Checking dist/Reicast.app/Contents/MacOS/Reicast for clipboard, event-tap, accessibility, or network symbols..."
-	@! nm "dist/Reicast.app/Contents/MacOS/Reicast" | grep -E "NSPasteboard|CGEventTap|AXIsProcessTrusted|addGlobalMonitorForEvents|IOHIDManager|URLSession"
+	@! nm -arch all "dist/Reicast.app/Contents/MacOS/Reicast" | grep -E "NSPasteboard|CGEventTap|AXIsProcessTrusted|addGlobalMonitorForEvents|IOHIDManager|URLSession"
 	@echo "✅ Audit passed: zero clipboard, keystroke-monitoring, accessibility, or network symbols present."
 
 clean:

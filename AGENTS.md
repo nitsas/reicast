@@ -34,8 +34,9 @@ The project is a zero-external-dependency Swift Package (`macOS 13+`) split into
   - `UI/SettingsWindowController.swift`: SwiftUI Settings window (`General`, `Aliases`, `Security & Privacy`).
 - [`Tests/ReicastCoreTests/ReicastCoreTests.swift`](Tests/ReicastCoreTests/ReicastCoreTests.swift): Unit tests for calculator, unit conversions, single-char noise filtering, frecency learning, aliases, and version sync.
 - [`scripts/generate-icon.swift`](scripts/generate-icon.swift): Renders `AppIcon.icns` programmatically via CoreGraphics/AppKit + `iconutil`.
-- [`scripts/build-app.sh`](scripts/build-app.sh) & [`scripts/build-dmg.sh`](scripts/build-dmg.sh): Release `dist/Reicast.app` bundler (with Mach-O symbol security audit + ad-hoc codesign) and `dist/Reicast-<version>-macOS.dmg` creator.
-- [`docs/`](docs/): Self-contained static GitHub Pages site (`index.html`, `styles.css`, `favicon.svg`, `.nojekyll`) with an interactive browser preview.
+- [`scripts/build-app.sh`](scripts/build-app.sh) & [`scripts/build-dmg.sh`](scripts/build-dmg.sh): Universal (`arm64` + `x86_64`) release `dist/Reicast.app` bundler (with Mach-O symbol security audit + ad-hoc codesign) and `dist/Reicast-<version>-macOS.dmg` creator.
+- [`Casks/reicast.rb`](Casks/reicast.rb): Homebrew Cask definition (`brew tap nitsas/reicast https://github.com/nitsas/reicast && brew install --cask reicast`), automatically updated with the release version and SHA-256 by `release.yml`.
+- [`docs/`](docs/): Self-contained static GitHub Pages site (`index.html`, `styles.css`, `favicon.svg`, `.nojekyll`) with an interactive browser preview and client-side `?installed=<version>` update checker banner.
 - [`.github/workflows/`](.github/workflows/): `ci.yml` (tests + source & binary security audit), `release.yml` (DMG release + SHA-256 on `v*` tags), `pages.yml` (GitHub Pages deployment).
 
 ### Quick Reference
@@ -99,10 +100,11 @@ The project is a zero-external-dependency Swift Package (`macOS 13+`) split into
   - `preferences.json`: `{ "hotKeyCode": 49, "hotKeyModifiers": 256, "showMenuBarIcon": true, "maxResults": 12 }`
 - **GitHub Actions (Node.js 24 Requirement)**:
   - All workflow actions must use **Node.js 24** major versions (`actions/checkout@v7`, `softprops/action-gh-release@v3`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5`, `actions/deploy-pages@v5`) to avoid GitHub runner Node 20 deprecation warnings.
+- **Browser-Delegated Update Check**: `SystemCommandProvider.openUpdateCheckPage()` opens `https://nitsas.github.io/reicast/?installed=<version>` via `NSWorkspace.shared.open`, letting the user's web browser compare against GitHub Releases while keeping `Reicast.app` 100% network-free.
 - **Releasing a New Version**:
   1. Update both [`VERSION`](VERSION) and `ReicastVersion.current` in [`Sources/ReicastCore/ReicastVersion.swift`](Sources/ReicastCore/ReicastVersion.swift), and document changes in [`CHANGELOG.md`](CHANGELOG.md).
   2. Run `swift test && make dmg`.
-  3. Commit, create an annotated tag `git tag -a vX.Y.Z -m "Reicast X.Y.Z"`, and push `main` + `vX.Y.Z` (`release.yml` builds, audits, and attaches `Reicast-X.Y.Z-macOS.dmg` and `SHA256SUMS.txt`).
+  3. Commit, create an annotated tag `git tag -a vX.Y.Z -m "Reicast X.Y.Z"`, and push `main` + `vX.Y.Z` (`release.yml` builds, audits, attaches `Reicast-X.Y.Z-macOS.dmg` and `SHA256SUMS.txt`, and auto-commits the updated `version` + `sha256` to `Casks/reicast.rb` on `main`).
 
 ---
 

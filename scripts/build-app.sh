@@ -10,14 +10,14 @@ CONTENTS_DIR="${APP_BUNDLE}/Contents"
 MACOS_DIR="${CONTENTS_DIR}/MacOS"
 RESOURCES_DIR="${CONTENTS_DIR}/Resources"
 
-echo "==> Building ${APP_NAME} v${APP_VERSION} (release)..."
+echo "==> Building ${APP_NAME} v${APP_VERSION} (universal release)..."
 cd "${ROOT_DIR}"
-swift build -c release
+swift build -c release --arch arm64 --arch x86_64
 
-BIN_PATH="$(swift build -c release --show-bin-path)/${APP_NAME}"
+BIN_PATH="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/${APP_NAME}"
 
 echo "==> Verifying zero clipboard or global keystroke-hook symbols..."
-if nm "${BIN_PATH}" | grep -E "NSPasteboard|CGEventTap|AXIsProcessTrusted|addGlobalMonitorForEvents|IOHIDManager|URLSession" >/dev/null 2>&1; then
+if nm -arch all "${BIN_PATH}" | grep -E "NSPasteboard|CGEventTap|AXIsProcessTrusted|addGlobalMonitorForEvents|IOHIDManager|URLSession" >/dev/null 2>&1; then
     echo "ERROR: Prohibited clipboard, global keystroke, or network symbol detected in binary!" >&2
     exit 1
 fi

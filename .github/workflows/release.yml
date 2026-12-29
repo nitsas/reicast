@@ -11,7 +11,7 @@ permissions:
 jobs:
   release:
     name: Build, Audit & Publish DMG Release
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7
 
@@ -34,7 +34,7 @@ jobs:
       - name: Run unit tests
         run: swift test
 
-      - name: Build Reicast.app, audit Mach-O symbols, and create DMG
+      - name: Build universal Reicast.app, audit Mach-O symbols, and create DMG
         run: |
           make audit
           ./scripts/build-dmg.sh
@@ -59,3 +59,19 @@ jobs:
         run: |
           VERSION="$(tr -d '[:space:]' < VERSION)"
           gh release delete-asset "${GITHUB_REF_NAME}" "Reicast-${VERSION}-macOS.zip" --yes 2>/dev/null || true
+
+      - name: Sync Homebrew Cask version and SHA-256 on main
+        run: |
+          VERSION="$(tr -d '[:space:]' < VERSION)"
+          SHA256="$(awk '{print $1}' SHA256SUMS.txt)"
+          git fetch origin main
+          git checkout main
+          git pull --rebase origin main
+          python3 -c 'import pathlib, re, sys; p = pathlib.Path("Casks/reicast.rb"); t = p.read_text(); t = re.sub(r"version\s+\"[^\"]+\"", f"version \"{sys.argv[1]}\"", t, count=1); t = re.sub(r"sha256\s+(?:\"[^\"]+\"|:no_check)", f"sha256 \"{sys.argv[2]}\"", t, count=1); p.write_text(t)' "${VERSION}" "${SHA256}"
+          if ! git diff --quiet Casks/reicast.rb; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add Casks/reicast.rb
+            git commit -m "Update Homebrew cask to v${VERSION} [skip ci]"
+            git push origin main
+          fi

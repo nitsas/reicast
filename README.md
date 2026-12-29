@@ -19,9 +19,24 @@
 
 ## Quick Start
 
+### Option 1: Homebrew *(recommended — easy updates)*
+
+```bash
+brew tap nitsas/reicast https://github.com/nitsas/reicast
+brew install --cask reicast
+open /Applications/Reicast.app
+```
+
+Check for new versions anytime via `brew outdated` / `brew upgrade --cask reicast`, or run **Check for Updates** right inside Reicast.
+
+### Option 2: Direct `.dmg` Download
+
 Download the latest `.dmg` from [**GitHub Releases**](https://github.com/nitsas/reicast/releases/), open it, and drag `Reicast.app` into `Applications`.
 
-Or build directly from source on macOS 13+ with Xcode Command Line Tools (`xcode-select --install`):
+### Option 3: Build from Source
+
+Requires macOS 13+ with Xcode Command Line Tools (`xcode-select --install`):
+
 ```bash
 git clone https://github.com/nitsas/reicast.git
 cd reicast
