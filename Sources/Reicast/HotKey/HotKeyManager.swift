@@ -11,7 +11,7 @@ public enum HotKeyStatus: Equatable {
 
 /// Carbon `RegisterEventHotKey` global shortcut manager.
 /// Crucially, this Apple API requires ZERO Accessibility / Input Monitoring permissions
-/// and cannot inspect any other keystrokes on the system (unlike CGEventTap or global NSEvent monitors).
+/// and cannot inspect any other keystrokes on the system (unlike global event-tap hooks or global NSEvent monitors).
 @MainActor
 public final class HotKeyManager {
     public var onTrigger: (() -> Void)?
