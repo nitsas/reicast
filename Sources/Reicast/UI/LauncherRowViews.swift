@@ -6,7 +6,7 @@ public enum DisplayRow: Equatable {
     case item(ScoredCatalogItem)
 }
 
-/// Custom table row view that renders a rounded Raycast-style highlight pill without macOS's default blue selection bar.
+/// Custom table row view that renders a rounded HUD highlight pill without macOS's default blue selection bar.
 public final class LauncherTableRowView: NSTableRowView {
     override public var isEmphasized: Bool {
         get { true }
@@ -200,7 +200,7 @@ public final class CatalogItemCellView: NSTableCellView {
     }
 }
 
-/// Raycast-style split Calculator card cell rendered at the top of the results list when an expression is evaluated.
+/// Split Calculator card cell rendered at the top of the results list when an expression is evaluated.
 public final class CalculatorCellView: NSTableCellView {
     public static let identifier = NSUserInterfaceItemIdentifier("CalculatorCellView")
 
