@@ -27,6 +27,7 @@ Download the latest `.dmg` from [**GitHub Releases**](https://github.com/nitsas/
 
 ```bash
 brew tap nitsas/reicast https://github.com/nitsas/reicast
+brew trust nitsas/reicast
 brew install --cask reicast
 open /Applications/Reicast.app
 ```
